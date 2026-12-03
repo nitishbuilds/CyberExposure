@@ -89,3 +89,15 @@ See [pipeline usage](flagship/README.md) for the schema, recovery command and hi
 Source content remains subject to the respective publishers' terms. Raw downloads, local database files and credentials are excluded from Git. The repository contains code and aggregate results, not a redistribution of the source datasets.
 
 This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+## Incremental ingestion
+
+The refresh module uses persistent ingestion state
+to process new data and skip unchanged source files.
+
+Current dataset: 219,888 unique CVEs and 2,073,167
+historical EPSS observations.
+
+All 19 automated tests pass.
+
+See [checkpoint notes](docs/checkpoint-30.md).
