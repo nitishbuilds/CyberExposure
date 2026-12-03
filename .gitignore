@@ -4,3 +4,26 @@ __pycache__/
 *.pyc
 data/raw/
 logs/
+# Local data and environment
+/data/
+/logs/
+/.venv/
+/.vscode/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Database files
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor search files
+*.code-search

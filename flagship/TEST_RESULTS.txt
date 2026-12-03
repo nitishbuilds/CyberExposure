@@ -1,0 +1,20 @@
+test_certin_join (test_pipeline.Tests.test_certin_join) ... ok
+test_checksum_failure (test_pipeline.Tests.test_checksum_failure) ... ok
+test_epss_and_join (test_pipeline.Tests.test_epss_and_join) ... ok
+test_epss_live_metadata_format (test_pipeline.Tests.test_epss_live_metadata_format) ... ok
+test_epss_transaction_rollback (test_pipeline.Tests.test_epss_transaction_rollback) ... ok
+test_epss_wrong_date_rejected (test_pipeline.Tests.test_epss_wrong_date_rejected) ... ok
+test_failure_isolation (test_pipeline.Tests.test_failure_isolation) ... example/a: FAILED | RuntimeError: test failure
+example/b: SUCCESS | LOADED 1
+ok
+test_interrupted_report_and_recovery (test_pipeline.Tests.test_interrupted_report_and_recovery) ... ok
+test_kev_replay (test_pipeline.Tests.test_kev_replay) ... ok
+test_nvd_idempotency_and_update (test_pipeline.Tests.test_nvd_idempotency_and_update) ... ok
+test_stream_count_mismatch_rolls_back (test_pipeline.Tests.test_stream_count_mismatch_rolls_back) ... ok
+test_stream_duplicate_rolls_back (test_pipeline.Tests.test_stream_duplicate_rolls_back) ... ok
+test_stream_large_entry_and_cached_feed (test_pipeline.Tests.test_stream_large_entry_and_cached_feed) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.456s
+
+OK
