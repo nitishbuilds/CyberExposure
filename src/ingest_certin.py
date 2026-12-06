@@ -5,7 +5,6 @@ import json
 import logging
 import re
 import time
-from hashlib import sha256
 
 from bs4 import BeautifulSoup
 
@@ -17,8 +16,8 @@ from certin_common import (
     configure_logging,
     fetch_page,
     run_timestamp,
+    store_html,
     utc_now,
-    write_bytes,
     write_json,
 )
 
@@ -94,10 +93,9 @@ def ingest_advisory(record: dict, index_path: str) -> None:
     timestamp = run_timestamp()
 
     folder = RAW_DIR / "details" / note_id
-    html_path = folder / f"{timestamp}.html"
     json_path = folder / f"{timestamp}.json"
 
-    write_bytes(html_path, response.content)
+    html_path, raw_hash = store_html(response.content)
 
     result = parse_advisory(response.content, note_id)
 
@@ -106,7 +104,7 @@ def ingest_advisory(record: dict, index_path: str) -> None:
         "source_url": response.url,
         "source_index_path": index_path,
         "raw_html_path": html_path.relative_to(ROOT).as_posix(),
-        "raw_sha256": sha256(response.content).hexdigest(),
+        "raw_sha256": raw_hash,
         "ingested_at": utc_now().isoformat(),
     })
 

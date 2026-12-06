@@ -97,10 +97,15 @@ def raw_store(data, root, source, digest, suffix):
         if sha(target.read_bytes()) != sha(data):
             raise ValueError(f'Existing raw file corrupted: {target}')
         return target
-    with tempfile.NamedTemporaryFile(dir=folder, delete=False) as f:
-        temp = Path(f.name)
-        f.write(data)
-    temp.replace(target)
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=folder, suffix='.part', delete=False) as f:
+            temp = Path(f.name)
+            f.write(data)
+        temp.replace(target)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
     return target
 
 
