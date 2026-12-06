@@ -27,3 +27,10 @@ __pycache__/
 
 # Editor search files
 *.code-search
+
+# Local dbt and Streamlit artifacts
+/analytics/target/
+/analytics/logs/
+/analytics/dbt_packages/
+/analytics/.user.yml
+/.streamlit/secrets.toml

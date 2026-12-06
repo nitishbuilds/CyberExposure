@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: dim_cve
+    description: One row per CVE in the loaded NVD scope, with current severity and provenance fields.
+    columns:
+      - name: cve
+        data_tests: [not_null, unique]
+  - name: dim_date
+    description: One row per calendar date in the inclusive span of observed warehouse dates.
+    columns:
+      - name: date_day
+        data_tests: [not_null, unique]
+  - name: dim_certin_advisory
+    description: One row per locally loaded CERT-In advisory.
+    columns:
+      - name: advisory
+        data_tests: [not_null, unique]
+  - name: bridge_certin_cve
+    description: One row per advisory-CVE link. CVEs may be outside the loaded NVD scope.
+    columns:
+      - name: advisory
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_certin_advisory')
+                field: advisory
+      - name: cve
+        data_tests: [not_null]
+  - name: fact_epss_daily
+    description: One observed score per CVE and publication date. Missing dates represent unavailable snapshots.
+    columns:
+      - name: score_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: score
+        data_tests: [not_null]
+  - name: kev_intelligence
+    description: One row per CVE in the current CISA catalogue, including CVEs outside loaded NVD scope.
+    columns:
+      - name: cve
+        data_tests: [not_null, unique]
+  - name: vulnerability_intelligence
+    description: One row per loaded NVD CVE, enriched with the current KEV catalogue, latest observed EPSS date and local CERT-In coverage. NULL EPSS means unavailable intelligence.
+    columns:
+      - name: cve
+        data_tests: [not_null, unique]
+      - name: kev_catalogue_listed
+        data_tests: [not_null]

@@ -1,0 +1,14 @@
+name: cyberexposure
+version: '1.0.0'
+config-version: 2
+profile: cyberexposure
+model-paths: [models]
+test-paths: [tests]
+models:
+  cyberexposure:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: view

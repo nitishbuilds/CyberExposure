@@ -1,0 +1,4 @@
+psycopg[binary]==3.3.9
+dbt-core==1.11.15
+dbt-postgres==1.11.0
+streamlit==1.68.0

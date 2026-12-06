@@ -1,0 +1,13 @@
+cyberexposure:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('CE_PG_SOCKET') }}"
+      port: "{{ env_var('CE_PG_PORT', '55432') | int }}"
+      user: ce_dbt
+      password: ''
+      dbname: "{{ env_var('CE_WAREHOUSE_DB', 'cyberexposure_warehouse') }}"
+      schema: ce_analytics
+      threads: 2
+      connect_timeout: 5
