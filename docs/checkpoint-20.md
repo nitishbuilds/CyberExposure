@@ -1,5 +1,7 @@
 # Checkpoint 20: local multi-source ingestion
 
+> Historical checkpoint. Later work follows the [local PostgreSQL architecture](handover/ARCHITECTURE.md).
+
 This checkpoint captures the state of the project after the successful NVD 2026 run. The goal was to prove that real data could be ingested and reconciled on a memory-constrained laptop before adding cloud infrastructure.
 
 ## What went wrong and what changed

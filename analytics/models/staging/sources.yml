@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: ce_stage
+    description: Read-only replicas of the committed SQLite source tables.
+    schema: ce_stage
+    tables:
+      - name: nvd
+        columns:
+          - name: cve
+            data_tests: [not_null, unique]
+          - name: modified
+            data_tests: [not_null]
+      - name: kev
+        columns:
+          - name: cve
+            data_tests: [not_null, unique]
+          - name: date_added
+            data_tests: [not_null]
+      - name: epss
+        columns:
+          - name: cve
+            data_tests: [not_null]
+          - name: score_date
+            data_tests: [not_null]
+          - name: score
+            data_tests: [not_null]
+      - name: certin
+        columns:
+          - name: advisory
+            data_tests: [not_null]
+          - name: cve
+            data_tests: [not_null]
+  - name: ce_ops
+    description: PostgreSQL synchronization metadata. Its finished_at freshness check measures local sync activity, including no-op replays. Publisher freshness requires independent upstream verification.
+    schema: ce_ops
+    tables:
+      - name: sync_runs
+        config:
+          loaded_at_field: finished_at
+          freshness:
+            warn_after: {count: 3, period: day}
+            error_after: {count: 7, period: day}
+      - name: reconciliation

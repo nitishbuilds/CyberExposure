@@ -1,5 +1,7 @@
 # Incremental ingestion and recovery
 
+> Historical checkpoint. The planned S3 step below was superseded by the [local raw data lake](checkpoint-40.md).
+
 ## Results
 
 - 219,888 unique CVEs

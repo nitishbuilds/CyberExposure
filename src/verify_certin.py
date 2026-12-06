@@ -2,7 +2,6 @@
 
 import argparse
 import logging
-from hashlib import sha256
 
 from bs4 import BeautifulSoup
 
@@ -15,8 +14,8 @@ from certin_common import (
     configure_logging,
     fetch_page,
     run_timestamp,
+    store_html,
     utc_now,
-    write_bytes,
     write_json,
 )
 
@@ -58,12 +57,10 @@ def main() -> None:
         LIST_URL, {"pageid": "VLNLIST02", "year": str(args.year)}
     )
     timestamp = run_timestamp()
-    html_path = RAW_DIR / f"listing_{timestamp}.html"
     index_path = RAW_DIR / f"index_{timestamp}.json"
-    write_bytes(html_path, response.content)
+    html_path, raw_hash = store_html(response.content)
     records = extract_index(response.content)
 
-    raw_hash = sha256(response.content).hexdigest()
     ingested_at = utc_now().isoformat()
     for record in records:
         record["listing_url"] = response.url

@@ -14,7 +14,7 @@ The historical NVD and EPSS partitions above were successfully processed during 
 
 ## Storage
 
-The database is `data/flagship/warehouse.sqlite3`. Raw source files are stored by digest under `data/flagship/raw/`.
+The database is `data/flagship/warehouse.sqlite3`. NVD, KEV and EPSS files are stored by digest under `data/flagship/raw/`. CERT-In files are under `data/raw/certin/`. Audit both roots with `python flagship/lake.py inspect --summary`.
 
 | Table or view | Grain and purpose |
 | --- | --- |
@@ -42,8 +42,10 @@ To try the rolling NVD modified feed:
 python flagship/pipeline.py --nvd modified
 ```
 
-An unchanged NVD digest can be skipped based on its successful load manifest. The modified feed is a limited rolling window, not a complete catch-up mechanism. Live replay, durable watermark management and staleness checks are still pending. Do not repeatedly retry access-denied or rate-limited requests.
+An unchanged NVD digest can be skipped based on its successful load manifest. The modified feed is a limited rolling window, not a complete catch-up mechanism. Checkpoint 30 verified live replay and added the refresh planner with annual fallback. Live prolonged-downtime catch-up remains unverified. Do not repeatedly retry access-denied or rate-limited requests.
 
 `analysis.sql` contains queries for review buckets, Indian advisory matches, EPSS score changes within the same model and run history. Review buckets are illustrative signals. They are not an official risk model or asset-specific remediation advice.
 
 See [checkpoint 20](../docs/checkpoint-20.md) for observed counts, tests, benchmark scope and known limitations.
+
+See the [local workflow runbook](../docs/runbook.md) for PostgreSQL, dbt, Airflow and Streamlit.

@@ -3,6 +3,8 @@
 import json
 import logging
 import re
+import tempfile
+from hashlib import file_digest, sha256
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -96,9 +98,30 @@ def fetch_page(url: str, params: dict | None = None) -> requests.Response:
 def write_bytes(path: Path, content: bytes) -> None:
     """Write through a temporary file before publishing the final file."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_bytes(content)
-    temporary.replace(path)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def store_html(content: bytes) -> tuple[Path, str]:
+    """Reuse a verified HTML object across independent captures."""
+    digest = sha256(content).hexdigest()
+    path = RAW_DIR / "objects" / f"{digest}.html"
+    if path.is_symlink():
+        raise ValueError("CERT-In object path is a symlink")
+    if path.exists():
+        with path.open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError(f"CERT-In object checksum mismatch: {path.name}")
+    else:
+        write_bytes(path, content)
+    return path, digest
 
 
 def write_json(path: Path, data: dict | list) -> None:
